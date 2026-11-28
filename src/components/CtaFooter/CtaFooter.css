@@ -1,0 +1,240 @@
+/*
+ * Figma: Group 10 (538:157) + Group 15 (552:347) + SODRÉ (556:501)
+ * título 35px w277 x38 y3802 · subtítulo 12px w279 x45 y4082
+ * retrato 170×206 x205 y4142 (borda direita x375) · botão x38 alinhado à base do retrato
+ * linha 349px x26 y4383 · SODRÉ 60px x26 y4414 · ícones 30×30 x262/x304/x346 y4450
+ */
+.cta {
+  margin-top: calc(111 * var(--u));
+  padding: 0 calc(27 * var(--u)) 0 calc(38 * var(--u));
+}
+
+.cta__title {
+  width: calc(277 * var(--u));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+}
+
+.cta__subtitle {
+  width: calc(279 * var(--u));
+  margin-top: calc(16 * var(--u));
+  padding-left: calc(7 * var(--u));
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.cta__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: calc(30 * var(--u));
+}
+
+.cta__portrait {
+  width: calc(170 * var(--u));
+  height: calc(206 * var(--u));
+  overflow: hidden;
+}
+
+/* Figma: imagem a 125.5% de altura, deslocada -4.39% → ponto focal ≈17% */
+.cta__portrait img {
+  object-position: 50% 17%;
+}
+
+/* ---------- Footer ---------- */
+.cta__button {
+  display: flex;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative;
+  margin: calc(35 * var(--u)) calc(27 * var(--u)) 0 calc(26 * var(--u));
+  padding-bottom: calc(38 * var(--u));
+}
+
+/* Linha divisória completa — Família Estrutura (scaleX) */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--line-width);
+  background: var(--color-line);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1400ms var(--ease);
+}
+
+.footer.in-view::before {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer::before {
+    transform: none;
+    transition: none;
+  }
+}
+
+.footer__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: calc(30 * var(--u));
+}
+
+.footer__home {
+  display: block;
+}
+
+.footer__wordmark {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-wordmark);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+}
+
+.footer__socials {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin-bottom: calc(10 * var(--u));
+}
+
+.footer__social {
+  display: block;
+  transition:
+    opacity var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.footer__social img {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.footer__social:hover {
+  opacity: 0.6;
+}
+
+@media (min-width: 1024px) {
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    grid-template-rows: auto auto;
+    column-gap: 64px;
+    margin-top: 200px;
+    padding: 0;
+  }
+
+  .cta__copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cta__title {
+    width: 640px;
+  }
+
+  .cta__subtitle {
+    width: 440px;
+    margin-top: 24px;
+    padding-left: 8px;
+  }
+
+  /* display: contents deixa botão e retrato ocuparem células próprias do grid */
+  .cta__row {
+    display: contents;
+  }
+
+  .cta__button {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 64px;
+  }
+
+  .cta__portrait {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    width: 380px;
+    height: 460px;
+  }
+
+  .footer {
+    margin: 80px 0 0;
+    padding-bottom: 48px;
+  }
+
+  .footer__row {
+    padding-top: 40px;
+  }
+
+  .footer__wordmark {
+    line-height: 0.9;
+  }
+
+  .footer__socials {
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .footer__social img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/*
+ * ---------- Variante: página dedicada de projeto ----------
+ * Figma 552:261 — título y1176 · subtítulo x38 (sem recuo) y1376 · retrato 170×206
+ * x191 (borda direita x361) y1440 · botão alinhado à base do retrato.
+ * Rodapé: linha y2198, SODRÉ y2231 (42px abaixo de "Outros Projetos").
+ */
+.cta--project {
+  margin-top: calc(69 * var(--u));
+  padding-right: calc(41 * var(--u));
+}
+
+.cta--project .cta__subtitle {
+  margin-top: calc(24 * var(--u));
+  padding-left: 0;
+}
+
+.cta--project .cta__row {
+  margin-top: calc(34 * var(--u));
+}
+
+.footer--project {
+  margin-top: calc(42 * var(--u));
+}
+
+.footer--project .footer__row {
+  padding-top: calc(32 * var(--u));
+}
+
+@media (min-width: 1024px) {
+  .cta--project {
+    margin-top: 160px;
+    padding-right: 0;
+  }
+
+  .cta--project .cta__subtitle {
+    margin-top: 24px;
+  }
+
+  .footer--project {
+    margin-top: 96px;
+  }
+
+  .footer--project .footer__row {
+    padding-top: 40px;
+  }
+}

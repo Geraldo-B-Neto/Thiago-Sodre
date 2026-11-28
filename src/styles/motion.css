@@ -1,0 +1,137 @@
+/*
+ * Sistema de movimento — três famílias reutilizáveis.
+ * O gatilho é a classe .in-view (componente <Reveal> / <SplitText>), aplicada
+ * no próprio elemento ou num ancestral próximo. --delay define o stagger.
+ */
+:root {
+  /* --ease (cubic-bezier(0.22, 1, 0.36, 1)) vem de tokens.css */
+  --ease-stab: cubic-bezier(0.86, 0, 0.07, 1);
+
+  /* entradas ágeis para o polegar (280–450ms): não escondem conteúdo no scroll rápido */
+  --m-dur-text: 380ms;
+  --m-dur-frame: 450ms;
+  --m-dur-line: 450ms;
+  --m-dur-stab: 320ms;
+}
+
+/*
+ * Atraso efetivo = --delay (início do grupo, herdado do gatilho <Reveal>)
+ *                + --step  (deslocamento do filho dentro do grupo, ex.: legenda +100ms).
+ */
+.m-text,
+.m-frame,
+.m-line-x,
+.m-line-y,
+.m-sharpen > img {
+  --m-delay: calc(var(--delay, 0ms) + var(--step, 0ms));
+}
+
+/* ---------- Família Texto Editorial (blocos: parágrafos, respostas, botões) ---------- */
+.m-text {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity var(--m-dur-text) var(--ease) var(--m-delay),
+    transform var(--m-dur-text) var(--ease) var(--m-delay);
+}
+
+/* ---------- Família Imagem / Frame ---------- */
+.m-frame {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity var(--m-dur-frame) var(--ease) var(--m-delay),
+    transform var(--m-dur-frame) var(--ease) var(--m-delay);
+}
+
+.in-view .m-text,
+.m-text.in-view,
+.in-view .m-frame,
+.m-frame.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ganho de nitidez/escala controlada (galerias e retrato do CTA).
+   Aplicado num wrapper com overflow: hidden; anima a <img> filha. */
+.m-sharpen {
+  overflow: hidden;
+}
+
+.m-sharpen > img {
+  transform: scale(1.06);
+  filter: blur(8px);
+  transition:
+    transform 1600ms var(--ease) var(--m-delay),
+    filter 1200ms var(--ease) var(--m-delay);
+}
+
+.m-sharpen.in-view > img,
+.in-view .m-sharpen > img {
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Família Estrutura / Linhas ---------- */
+.m-line-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-dur-line) var(--ease) var(--m-delay);
+}
+
+.m-line-y {
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform var(--m-dur-line) var(--ease) var(--m-delay);
+}
+
+.in-view .m-line-x,
+.m-line-x.in-view,
+.in-view .m-line-y,
+.m-line-y.in-view {
+  transform: none;
+}
+
+/* ---------- Entradas no carregamento (Hero) ---------- */
+@keyframes m-drop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Acessibilidade: sem movimento, tudo visível ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .m-text,
+  .m-frame,
+  .m-line-x,
+  .m-line-y,
+  .m-sharpen > img,
+  .split__word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    letter-spacing: inherit !important;
+    transition: none !important;
+  }
+
+  .header,
+  .hero__portrait {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,84 @@
+/*
+ * Design tokens extraídos do frame "HOME" (Figma node 538:4, 402 × 4528).
+ * O arquivo não possui variáveis Figma publicadas; os valores abaixo são os
+ * valores literais das camadas.
+ */
+:root {
+  /* ---------- Cores ---------- */
+  --color-bg: #17171c;
+  --color-fg: #ffffff;
+  --color-line: #ffffff;
+  --color-line-soft: rgba(255, 255, 255, 0.2);
+  --color-muted: rgba(255, 255, 255, 0.55);
+  --color-accent: #e87a35; /* foco, estado ativo — âmbar das fotos */
+  --color-accent-deep: #c85a17; /* detalhes pontuais (ponto de REC do timecode) */
+  --color-error: #ff9b8a;
+
+  /* ---------- Famílias tipográficas ---------- */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif; /* ExtraLight 200 */
+  --font-nav: 'Inter', system-ui, sans-serif; /* Regular 400 */
+  --font-body: 'Space Grotesk', system-ui, sans-serif; /* Light 300 */
+
+  --fw-display: 200;
+  --fw-nav: 400;
+  --fw-body: 300;
+
+  /*
+   * O Figma usa line-height "normal" e letter-spacing 0. Como o "normal" do
+   * navegador varia, fixamos as razões medidas nas caixas de texto do Figma:
+   * Plus Jakarta 30→38, 35→44, 60→76 · Space Grotesk 15→19, 20→26, 12→15, 8→10.
+   */
+  --lh-display: 1.26;
+  --lh-body: 1.28;
+  --lh-small: 1.25;
+  --lh-nav: normal;
+  --ls: 0;
+
+  /* ---------- Escala de layout ----------
+   * O frame mobile tem 402px. Todas as medidas mobile são escritas como
+   * calc(N * var(--u)), onde N é o valor em px do Figma. Em 402px de
+   * viewport 1u = 1px (pixel-perfect); em outros celulares a composição
+   * escala proporcionalmente, limitada a --mobile-max.
+   */
+  --frame-width: 402;
+  --mobile-max: 560px;
+  --desktop-max: 1200px;
+  --u: calc(min(100vw, var(--mobile-max)) / var(--frame-width));
+
+  /* ---------- Tamanhos de fonte (px do Figma) ---------- */
+  --fs-wordmark: calc(60 * var(--u)); /* SODRÉ rodapé */
+  --fs-display: calc(35 * var(--u)); /* logo, manifestos, I am Sodré, CTA */
+  --fs-title: calc(30 * var(--u)); /* Filmaker / categorias */
+  --fs-nav: calc(20 * var(--u)); /* Galeria / Contato */
+  --fs-lead: calc(20 * var(--u)); /* parágrafo institucional, perguntas FAQ */
+  --fs-body: calc(15 * var(--u)); /* parágrafo hero, botão */
+  --fs-small: calc(12 * var(--u)); /* sobre, respostas FAQ, subtítulo CTA */
+  --fs-caption: max(7px, calc(8 * var(--u))); /* legendas das fotos */
+
+  /* ---------- Componentes ---------- */
+  --corner-size: calc(20 * var(--u));
+  --corner-stroke: 0.5px;
+  --line-width: 1px;
+
+  /* ---------- Movimento ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 450ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --u: 1px;
+
+    --fs-wordmark: 168px;
+    --fs-display: 64px;
+    --fs-title: 44px;
+    --fs-nav: 20px;
+    --fs-lead: 26px;
+    --fs-body: 18px;
+    --fs-small: 16px;
+    --fs-caption: 12px;
+
+    --corner-size: 22px;
+    --gutter: 64px;
+  }
+}

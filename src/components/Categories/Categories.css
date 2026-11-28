@@ -1,0 +1,136 @@
+/*
+ * Figma (538:4):
+ * imagens 300×300 em x35, y1819 / y2246 / y2673 (passo de 427)
+ * títulos 30px 26px abaixo da imagem · linha 353px (x35 → x388) 22px abaixo do título,
+ * cruzando a linha guia vertical (x367.5) em 20px
+ * parágrafo final 20px w310 x39 y3086 · linha guia termina em y3253
+ */
+.categories {
+  /* trecho longo da linha guia: cresce mais devagar */
+  --rail-dur: 1600ms;
+  padding-top: calc(58 * var(--u));
+  padding-bottom: calc(37 * var(--u));
+}
+
+.category {
+  padding-left: calc(35 * var(--u));
+}
+
+.category + .category {
+  margin-top: calc(40 * var(--u));
+}
+
+.category__link {
+  display: block;
+}
+
+.category__frame {
+  position: relative; /* cantoneiras */
+  display: block;
+  width: calc(300 * var(--u));
+  height: calc(300 * var(--u));
+}
+
+/* hover: avanço de lente na foto (só depois da entrada) */
+.category.in-view .category__link:hover .category__frame > .video-preview {
+  transform: scale(1.03);
+  transition: transform 700ms var(--ease);
+}
+
+.category__title {
+  margin-top: calc(26 * var(--u));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-display);
+  transition: transform var(--a-dur-lock) var(--ease-lock);
+}
+
+.category__line {
+  position: relative;
+  display: block;
+  width: calc(353 * var(--u));
+  height: var(--line-width);
+  margin-top: calc(22 * var(--u));
+  background: var(--color-line);
+}
+
+/* destaque em âmbar sobreposto (só opacidade) */
+.category__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--a-dur-lock) var(--ease);
+}
+
+/* ---------- Foco: hover/teclado no desktop, centro da tela no mobile ---------- */
+.category__link:hover .category__title,
+.category__link:focus-visible .category__title,
+.category[data-in-focus='true'] .category__title {
+  transform: translate3d(calc(8 * var(--u)), 0, 0);
+}
+
+.category__link:hover .category__line::after,
+.category__link:focus-visible .category__line::after,
+.category[data-in-focus='true'] .category__line::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category__title {
+    transform: none !important;
+  }
+}
+
+.categories__outro {
+  width: calc(310 * var(--u));
+  margin-top: calc(26 * var(--u));
+  margin-left: calc(39 * var(--u));
+  font-size: var(--fs-lead);
+}
+
+@media (min-width: 1024px) {
+  .categories {
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+
+  .category {
+    padding-left: 0;
+  }
+
+  .category__link {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    align-items: end;
+    column-gap: 48px;
+    padding-left: 0;
+  }
+
+  .category + .category {
+    margin-top: 80px;
+  }
+
+  .category__frame {
+    width: 520px;
+    height: 400px;
+  }
+
+  .category__title {
+    margin-top: 0;
+  }
+
+  .category__line {
+    grid-column: 1 / -1;
+    /* cruza a linha guia (right: 32px) e avança 20px, como no mobile */
+    width: calc(100% - 12px);
+    margin-top: 32px;
+  }
+
+  .categories__outro {
+    width: 640px;
+    margin: 48px 0 0;
+  }
+}

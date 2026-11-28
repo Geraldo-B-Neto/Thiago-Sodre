@@ -1,0 +1,74 @@
+/*
+ * Figma: Group 14 (552:338)
+ * título 35px x38 y1700 · miniaturas 157×145 em x29 / x215, y1779 / y1978
+ * legendas 15px Plus Jakarta centralizadas, 14px abaixo da imagem
+ */
+.others {
+  margin-top: calc(54 * var(--u));
+}
+
+.others__title {
+  padding-left: calc(38 * var(--u));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+.others__grid {
+  display: grid;
+  grid-template-columns: repeat(2, calc(157 * var(--u)));
+  column-gap: calc(29 * var(--u));
+  row-gap: calc(21 * var(--u));
+  margin-top: calc(35 * var(--u));
+  padding-left: calc(29 * var(--u));
+}
+
+.others__link {
+  display: block;
+}
+
+.others__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 157 / 145;
+}
+
+.others__caption {
+  display: block;
+  margin-top: calc(14 * var(--u));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-body);
+  line-height: var(--lh-display);
+  text-align: center;
+}
+
+/* hover: leve avanço de lente na miniatura (depois que a entrada terminou) */
+.others__item.in-view .others__link:hover .others__frame img {
+  transform: scale(1.04);
+  transition: transform 900ms var(--ease);
+}
+
+@media (min-width: 1024px) {
+  .others {
+    margin-top: 160px;
+  }
+
+  .others__title {
+    padding-left: 0;
+  }
+
+  .others__grid {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 24px;
+    row-gap: 40px;
+    margin-top: 48px;
+    padding-left: 0;
+  }
+
+  .others__caption {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+}

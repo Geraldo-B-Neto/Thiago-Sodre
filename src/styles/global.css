@@ -1,0 +1,152 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  font-weight: inherit;
+  font-size: inherit;
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-fg);
+  outline-offset: 4px;
+}
+
+/* ---------- Tipografia base ---------- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+}
+
+.t-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-title);
+}
+
+.t-lead {
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-lead);
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-body);
+}
+
+.t-small {
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-small);
+}
+
+.t-caption {
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-caption);
+}
+
+/* ---------- Layout ---------- */
+.page {
+  position: relative;
+  width: 100%;
+  max-width: var(--mobile-max);
+  margin-inline: auto;
+  overflow-x: clip;
+}
+
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    max-width: var(--desktop-max);
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

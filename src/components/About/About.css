@@ -1,0 +1,289 @@
+/*
+ * Figma (538:4):
+ * retrato 334×418 x35 y1109 · "I am Sodré" 35px, borda direita x369, y1553
+ * texto 12px w288 x35 y1628 · miniaturas 85×67 em x35/x136/x238, y1694
+ * linha guia (538:84): x367.5, de y1628 a y3253
+ */
+.about {
+  margin-top: calc(33 * var(--u));
+}
+
+.about__portrait {
+  width: calc(334 * var(--u));
+  height: calc(418 * var(--u));
+  margin-left: calc(35 * var(--u));
+  overflow: hidden; /* recorta a sangria da foto com parallax */
+}
+
+.about__title {
+  margin-top: calc(26 * var(--u));
+  padding-right: calc(33 * var(--u));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  text-align: right;
+}
+
+.about__body {
+  margin-top: calc(31 * var(--u));
+  padding-left: calc(35 * var(--u));
+}
+
+.about__text {
+  width: calc(288 * var(--u));
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.about__thumbs {
+  display: flex;
+  justify-content: space-between;
+  width: calc(288 * var(--u));
+  margin-top: calc(21 * var(--u));
+}
+
+.about__thumb {
+  position: relative;
+  width: calc(85 * var(--u));
+  height: calc(67 * var(--u));
+  overflow: hidden;
+}
+
+/* ---------- Montagem do retrato: intro 1 → intro 2 → retrato com a câmera ----------
+ * Fotos empilhadas no mesmo quadro; cada uma que entra cobre a anterior
+ * (crossfade curto, o fundo nunca aparece). Só transform / opacity / scale. */
+.about__portrait {
+  position: relative;
+}
+
+.about__seq {
+  position: absolute;
+  inset: 0;
+}
+
+.about__seq-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+}
+
+.about__seq-frame.is-shown {
+  opacity: 1;
+}
+
+/* a primeira foto já está no quadro antes da montagem começar */
+.about__seq-frame--1 {
+  transform: scale(1.12);
+}
+
+/* 1º plano: push-in lento, como uma câmera se aproximando */
+.is-playing .about__seq-frame--1 {
+  animation: about-push 1300ms var(--ease) both;
+}
+
+/* 2º plano: pan lateral com leve recuo */
+.is-playing .about__seq-frame--2.is-shown {
+  animation: about-pan 1300ms var(--ease) both;
+}
+
+/* retrato final: entra um pouco maior e assenta (transform) — o parallax usa
+   `translate` e o micro-drift usa `scale`, então os três se somam */
+.about__seq-frame--final {
+  z-index: 1;
+  transform: scale(1.08);
+  transition:
+    opacity 420ms var(--ease),
+    transform 900ms var(--ease);
+}
+
+.about__seq-frame--final.is-shown {
+  transform: none;
+}
+
+@keyframes about-push {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes about-pan {
+  from {
+    transform: translate3d(4%, 0, 0) scale(1.12);
+  }
+  to {
+    transform: translate3d(-1%, 0, 0) scale(1.08);
+  }
+}
+
+/* contador de planos, como num monitor de câmera; some ao fim da montagem */
+.about__seq-count {
+  position: absolute;
+  left: calc(10 * var(--u));
+  bottom: calc(10 * var(--u));
+  z-index: 2;
+  overflow: hidden;
+  font-family: var(--font-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+}
+
+.about__seq-count > span {
+  display: inline-block;
+  animation: about-count-in 280ms var(--ease) both;
+}
+
+@keyframes about-count-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.is-playing .about__seq-count {
+  opacity: 1;
+}
+
+.is-done .about__seq-count {
+  opacity: 0;
+  transition-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__seq-frame,
+  .about__seq-frame--final {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .about__seq-count {
+    display: none;
+  }
+}
+
+/* ---------- Carrossel: crossfade sobreposto + avanço de escala 0.98 → 1.02 ---------- */
+.about__thumb-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.98);
+  /* repouso: volta a 0.98 só depois que a saída terminou (invisível) */
+  transition:
+    opacity 0s linear calc(var(--swap-delay, 0ms) + 1300ms),
+    transform 0s linear calc(var(--swap-delay, 0ms) + 1300ms);
+}
+
+.about__thumb-img.is-active {
+  z-index: 2;
+  opacity: 1;
+  transform: scale(1.02);
+  transition:
+    opacity 900ms var(--ease) var(--swap-delay, 0ms),
+    transform 5200ms cubic-bezier(0.25, 0.1, 0.25, 1) var(--swap-delay, 0ms);
+}
+
+/* a foto que sai fica opaca por baixo até a nova cobrir, e só então some */
+.about__thumb-img.is-leaving {
+  z-index: 1;
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity 500ms ease calc(var(--swap-delay, 0ms) + 700ms),
+    transform 1200ms var(--ease) var(--swap-delay, 0ms);
+}
+
+/* ---------- Linha guia vertical compartilhada (About + Categories) ---------- */
+.rail {
+  position: relative;
+}
+
+.rail::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(367 * var(--u));
+  width: var(--line-width);
+  background: var(--color-line);
+  pointer-events: none;
+  /* Família Estrutura: a linha se estende de cima para baixo */
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform var(--rail-dur, 900ms) var(--ease);
+}
+
+.rail.rail--in::after {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail::after {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rail::after {
+    left: auto;
+    right: 32px;
+  }
+
+  .about {
+    margin-top: 160px;
+  }
+
+  .about__head {
+    width: 520px;
+    margin-inline: auto;
+  }
+
+  .about__portrait {
+    width: 520px;
+    height: 650px;
+    margin-left: 0;
+  }
+
+  .about__title {
+    margin-top: 32px;
+    padding-right: 0;
+  }
+
+  .about__body {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) auto;
+    justify-content: space-between;
+    align-items: start;
+    gap: 64px;
+    margin-top: 96px;
+    padding: 0 96px 0 0;
+  }
+
+  .about__text {
+    width: auto;
+  }
+
+  .about__thumbs {
+    width: auto;
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .about__thumb {
+    width: 170px;
+    height: 134px;
+  }
+}

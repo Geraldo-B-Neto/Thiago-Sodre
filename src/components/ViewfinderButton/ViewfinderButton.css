@@ -1,0 +1,112 @@
+/* Figma: Group 3 (538:28) — 117 × 20, cantoneiras 20 × 20 (traço 0.5px), rótulo em x+29 */
+.viewfinder {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  width: calc(117 * var(--u));
+  height: var(--corner-size);
+  padding-left: calc(29 * var(--u));
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale var(--tap-dur) var(--ease-snap);
+}
+
+/* feedback tátil */
+.viewfinder:active {
+  scale: var(--tap-scale);
+}
+
+.viewfinder__label {
+  display: block;
+}
+
+/* ---------- Cantoneiras ---------- */
+.viewfinder__corner {
+  position: absolute;
+  top: 0;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  border: 0 solid var(--color-fg);
+  pointer-events: none;
+  transition:
+    opacity var(--a-dur-lock) var(--ease),
+    transform var(--a-dur-lock) var(--ease-lock);
+}
+
+/* camada âmbar sobreposta: o destaque é só um fade de opacidade */
+.viewfinder__corner::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--corner-stroke));
+  border: inherit;
+  border-color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--a-dur-lock) var(--ease);
+}
+
+.viewfinder__corner--bl,
+.viewfinder__corner--tl {
+  left: 0;
+  border-left-width: var(--corner-stroke);
+}
+
+.viewfinder__corner--tr,
+.viewfinder__corner--br {
+  right: 0;
+  border-right-width: var(--corner-stroke);
+}
+
+.viewfinder__corner--bl,
+.viewfinder__corner--br {
+  border-bottom-width: var(--corner-stroke);
+}
+
+.viewfinder__corner--tl,
+.viewfinder__corner--tr {
+  border-top-width: var(--corner-stroke);
+}
+
+/* as duas que completam o quadro esperam fora, invisíveis */
+.viewfinder__corner--lock {
+  opacity: 0;
+}
+
+.viewfinder__corner--tl {
+  transform: translate3d(-6px, -6px, 0);
+}
+
+.viewfinder__corner--br {
+  transform: translate3d(6px, 6px, 0);
+}
+
+/* ---------- Travamento de foco ---------- */
+.viewfinder:hover .viewfinder__corner,
+.viewfinder:focus-visible .viewfinder__corner,
+.viewfinder[data-in-focus='true'] .viewfinder__corner {
+  opacity: 1;
+  transform: none;
+}
+
+.viewfinder:hover .viewfinder__corner::after,
+.viewfinder:focus-visible .viewfinder__corner::after,
+.viewfinder[data-in-focus='true'] .viewfinder__corner::after {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .viewfinder {
+    width: 140px;
+    height: var(--corner-size);
+    padding-left: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewfinder__corner {
+    transform: none !important;
+  }
+}

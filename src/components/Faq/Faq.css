@@ -1,0 +1,109 @@
+/*
+ * Figma: Group 12 (538:201)
+ * perguntas 20px x32, y3366 / y3542 / y3625 · linha 13px abaixo da pergunta (≈340px)
+ * resposta 12px w310, 16px abaixo da linha · 18px até a próxima pergunta
+ */
+.faq {
+  margin-top: calc(113 * var(--u));
+  padding-left: calc(32 * var(--u));
+}
+
+.faq__item + .faq__item {
+  margin-top: calc(18 * var(--u));
+}
+
+.faq__question {
+  display: block;
+  width: calc(340 * var(--u));
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  transition:
+    opacity var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.faq__question:hover {
+  opacity: 0.75;
+}
+
+.faq__line {
+  display: block;
+  width: calc(340 * var(--u));
+  height: var(--line-width);
+  margin-top: calc(13 * var(--u));
+  background: var(--color-line);
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms var(--ease),
+    opacity 320ms var(--ease);
+}
+
+.faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq__answer {
+  width: calc(310 * var(--u));
+  padding-top: calc(16 * var(--u));
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  /* Família Texto: a resposta sobe enquanto o painel abre */
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.faq__item.is-open .faq__answer {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 340ms var(--ease) 80ms,
+    transform 380ms var(--ease) 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__answer {
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .faq {
+    max-width: 760px;
+    margin: 160px auto 0;
+    padding-left: 0;
+  }
+
+  .faq__item + .faq__item {
+    margin-top: 28px;
+  }
+
+  .faq__question,
+  .faq__line {
+    width: 100%;
+  }
+
+  .faq__line {
+    margin-top: 18px;
+  }
+
+  .faq__answer {
+    width: 620px;
+    padding-top: 20px;
+  }
+}

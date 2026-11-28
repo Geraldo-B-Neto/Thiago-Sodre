@@ -1,0 +1,255 @@
+/*
+ * Camada de animações e micro-movimentos (complementa styles/motion.css).
+ *
+ * Regras:
+ *   - só `transform` / `opacity` — e as propriedades individuais `translate`
+ *     e `scale`, que são o mesmo transform na GPU e compõem entre si:
+ *       transform → entradas (m-frame, m-sharpen, split)
+ *       translate → parallax de scroll (useScrollParallax)
+ *       scale     → sangria da imagem, micro-drift e feedback tátil
+ *   - entradas rápidas (280–450ms) e loops pausados fora da tela;
+ *   - tudo desligado com prefers-reduced-motion.
+ *
+ * Carregado em main.jsx antes do CSS dos componentes: os seletores daqui
+ * usam classes próprias (m-*, frame-corner…) para não disputar especificidade.
+ */
+:root {
+  /* ---------- Curvas editoriais ---------- */
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1); /* resposta rápida ao toque */
+  --ease-lock: cubic-bezier(0.16, 1, 0.3, 1); /* cantoneiras travando no quadro */
+  --ease-drift: cubic-bezier(0.45, 0, 0.55, 1); /* respiração de câmera */
+
+  /* ---------- Durações ---------- */
+  --a-dur-fast: 280ms;
+  --a-dur-enter: 400ms;
+  --a-dur-lock: 380ms;
+  --tap-dur: 140ms;
+  --tap-scale: 0.97;
+
+  /* ---------- Mídia ---------- */
+  --bleed: 1.06; /* folga interna das fotos com parallax */
+  --drift-amount: 1.03;
+  --drift-dur: 14s;
+}
+
+/* =========================================================================
+ * Parallax de mídia + micro-drift
+ * ========================================================================= */
+
+/* Foto com parallax: escala de sangria para o deslocamento nunca expor bordas.
+   O quadro pai precisa de overflow: hidden. */
+.m-parallax-media {
+  scale: var(--bleed);
+}
+
+/* Micro-drift: respiração lentíssima (scale) que começa depois da entrada e
+   só roda enquanto o elemento está na tela ([data-onscreen], via parallax). */
+.m-drift {
+  animation: m-drift var(--drift-dur) var(--ease-drift) 600ms infinite alternate both;
+  animation-play-state: paused;
+}
+
+.m-drift[data-onscreen] {
+  animation-play-state: running;
+}
+
+@keyframes m-drift {
+  from {
+    scale: var(--bleed, 1);
+  }
+  to {
+    scale: calc(var(--bleed, 1) * var(--drift-amount));
+  }
+}
+
+/* m-sharpen (motion.css): sem blur — a entrada fica só no ganho de escala. */
+.m-sharpen > img,
+.m-sharpen > .video-preview {
+  --m-delay: calc(var(--delay, 0ms) + var(--step, 0ms));
+  filter: none;
+  transform: scale(1.06);
+  transition: transform 700ms var(--ease) var(--m-delay);
+}
+
+.m-sharpen.in-view > img,
+.in-view .m-sharpen > img,
+.m-sharpen.in-view > .video-preview,
+.in-view .m-sharpen > .video-preview {
+  transform: none;
+}
+
+/* =========================================================================
+ * Text split + stab (corte de montagem)
+ * ========================================================================= */
+.split--stab .split__word {
+  opacity: 0;
+  transform: translate3d(0, 55%, 0);
+  transition:
+    transform var(--m-dur-stab) var(--ease-stab) var(--wd),
+    opacity 90ms linear var(--wd);
+}
+
+.split--stab.in-view .split__word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Palavra-chave: entra um pouco maior e "crava" no tamanho (ênfase por scale,
+   sem animar letter-spacing) + marca de corte em âmbar que risca e some. */
+.split--stab .split__word--key {
+  position: relative;
+  transform: translate3d(0, 55%, 0) scale(1.14);
+  transform-origin: 50% 100%;
+}
+
+.split--stab .split__word--key::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  height: 1px;
+  background: var(--color-accent-deep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.split--stab.in-view .split__word--key::after {
+  animation: m-stab-mark 760ms var(--ease-stab) calc(var(--wd) + 220ms) both;
+}
+
+@keyframes m-stab-mark {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================================
+ * Cantoneiras de viewfinder (quadros) — <FrameCorners />
+ * Fechadas sobre o quadro no :hover / :focus-visible (desktop) ou quando o
+ * card cruza o centro da tela no mobile ([data-in-focus="true"]).
+ * ========================================================================= */
+.frame-corners {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.frame-corner {
+  --corner: calc(16 * var(--u));
+  --inset: calc(10 * var(--u));
+  --out: 8px;
+  position: absolute;
+  width: var(--corner);
+  height: var(--corner);
+  border: 0 solid var(--color-fg);
+  opacity: 0;
+  transition:
+    opacity var(--a-dur-lock) var(--ease),
+    transform var(--a-dur-lock) var(--ease-lock);
+}
+
+.frame-corner--tl {
+  top: var(--inset);
+  left: var(--inset);
+  border-top-width: 1px;
+  border-left-width: 1px;
+  transform: translate3d(calc(-1 * var(--out)), calc(-1 * var(--out)), 0);
+}
+
+.frame-corner--tr {
+  top: var(--inset);
+  right: var(--inset);
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform: translate3d(var(--out), calc(-1 * var(--out)), 0);
+}
+
+.frame-corner--bl {
+  bottom: var(--inset);
+  left: var(--inset);
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  transform: translate3d(calc(-1 * var(--out)), var(--out), 0);
+}
+
+.frame-corner--br {
+  right: var(--inset);
+  bottom: var(--inset);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform: translate3d(var(--out), var(--out), 0);
+}
+
+a:hover .frame-corner,
+a:focus-visible .frame-corner,
+[data-in-focus='true'] .frame-corner {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .frame-corner {
+    --corner: 22px;
+    --inset: 16px;
+  }
+}
+
+/* =========================================================================
+ * Feedback tátil (:active) — elementos sem transição própria.
+ * Os que já têm `transition` no CSS do componente incluem `scale` lá.
+ * ========================================================================= */
+.work-card__link,
+.category__link,
+.others__link,
+.contact-form__chip {
+  transition: scale var(--tap-dur) var(--ease-snap);
+}
+
+.work-card__link:active,
+.category__link:active,
+.others__link:active,
+.contact-form__chip:active,
+.gallery__filter:active,
+.gallery__view:active,
+.faq__question:active,
+.footer__social:active,
+.header__link:active,
+.contact-form__again:active {
+  scale: var(--tap-scale);
+}
+
+/* =========================================================================
+ * Acessibilidade: sem movimento contínuo nem deslocamentos
+ * ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .m-parallax-media,
+  .m-drift {
+    scale: none;
+    animation: none !important;
+  }
+
+  .m-sharpen > .video-preview,
+  .split--stab .split__word--key {
+    transform: none !important;
+  }
+
+  .split--stab .split__word--key::after {
+    display: none;
+  }
+
+  .frame-corner {
+    transform: none;
+  }
+}

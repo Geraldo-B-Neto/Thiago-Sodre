@@ -1,0 +1,279 @@
+/*
+ * Formulário de contato — substitui o retângulo "Formulário" (Figma 552:438,
+ * 288 × 164 em x57 y259). Identidade dark/minimalista: só bordas inferiores
+ * finas, tipografia leve e foco em âmbar.
+ */
+.contact-form {
+  /* formulário e confirmação dividem a mesma célula: a troca não muda a altura */
+  display: grid;
+}
+
+.contact-form__form,
+.contact-form__success {
+  grid-area: 1 / 1;
+}
+
+.contact-form__form {
+  display: grid;
+  gap: calc(24 * var(--u));
+  transition:
+    opacity 500ms var(--ease),
+    transform 500ms var(--ease);
+}
+
+/* ---------- Campos ---------- */
+.contact-form__field {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-form__label {
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  transition: color var(--dur) var(--ease);
+}
+
+.contact-form__field:focus-within .contact-form__label {
+  color: var(--color-fg);
+}
+
+.contact-form__optional {
+  opacity: 0.7;
+}
+
+.contact-form__control {
+  position: relative;
+  display: block;
+  margin-top: calc(4 * var(--u));
+}
+
+/* linha de foco que se estende (Família Estrutura) */
+.contact-form__control::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--ease);
+  pointer-events: none;
+}
+
+.contact-form__control:focus-within::after {
+  transform: scaleX(1);
+}
+
+.contact-form input[type='text'],
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: calc(8 * var(--u)) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: max(16px, var(--fs-body)); /* ≥16px evita o zoom automático no iOS */
+  line-height: var(--lh-body);
+  outline: none;
+  appearance: none;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.contact-form textarea {
+  min-height: calc(96 * var(--u));
+  resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.contact-form [aria-invalid='true'] {
+  border-bottom-color: var(--color-error);
+}
+
+.contact-form__error {
+  margin-top: calc(6 * var(--u));
+  font-family: var(--font-body);
+  font-size: max(11px, calc(11 * var(--u)));
+  line-height: var(--lh-small);
+  color: var(--color-error);
+}
+
+/* ---------- Tipo de projeto (chips) ---------- */
+.contact-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+
+.contact-form__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.contact-form__chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact-form__chip span {
+  display: block;
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border: 1px solid var(--color-line-soft);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--color-muted);
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.contact-form__chip:hover span {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-fg);
+}
+
+.contact-form__chip input:checked + span {
+  border-color: var(--color-accent);
+  background-color: rgba(232, 122, 53, 0.12);
+  color: var(--color-fg);
+}
+
+.contact-form__chip input:focus-visible + span {
+  outline: 1px solid var(--color-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- Envio ---------- */
+.contact-form__actions {
+  display: grid;
+  justify-items: start;
+  gap: calc(12 * var(--u));
+  margin-top: calc(8 * var(--u));
+}
+
+.contact-form__submit {
+  width: auto;
+  padding-right: calc(29 * var(--u));
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.contact-form__error--submit {
+  margin: 0;
+}
+
+/* ---------- Confirmação ---------- */
+.contact-form__success {
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 700ms var(--ease) 200ms,
+    transform 900ms var(--ease) 200ms,
+    visibility 0s linear 900ms;
+  outline: none;
+}
+
+.contact-form.is-sent .contact-form__success {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 700ms var(--ease) 200ms,
+    transform 900ms var(--ease) 200ms,
+    visibility 0s;
+}
+
+.contact-form.is-sent .contact-form__form {
+  opacity: 0;
+  transform: translate3d(0, -12px, 0);
+  pointer-events: none;
+}
+
+.contact-form__success-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-display);
+}
+
+.contact-form__success-text {
+  margin-top: calc(14 * var(--u));
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.contact-form__again {
+  margin-top: calc(24 * var(--u));
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-line-soft);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.contact-form__again:hover {
+  color: var(--color-fg);
+  border-color: var(--color-fg);
+}
+
+@media (min-width: 1024px) {
+  .contact-form__form {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 32px;
+  }
+
+  /* nome e contato lado a lado; o resto ocupa a linha inteira */
+  .contact-form__field--full,
+  .contact-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form__control {
+    margin-top: 8px;
+  }
+
+  .contact-form__chips {
+    gap: 10px;
+  }
+
+  .contact-form__chip span {
+    padding: 8px 16px;
+  }
+
+  .contact-form__success-text {
+    max-width: 480px;
+  }
+}

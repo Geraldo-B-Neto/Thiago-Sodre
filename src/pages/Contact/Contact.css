@@ -1,0 +1,108 @@
+/*
+ * Figma "Pagina de Contato" (552:383, 402 × 738)
+ * fotos 85×67 em x57 / x158 / x260, y56 · título 20px w277 centralizado y153
+ * formulário (placeholder 288×164) x57 y259 · etapas 85×67 y464
+ * legendas Inter 10px 12px abaixo (esq. / centro / dir.) · linha y607 · SODRÉ y640
+ * O Figma não tem header; com ele, a tira começa 34px abaixo (mesmo respiro da home).
+ */
+.contact {
+  padding: calc(34 * var(--u)) calc(57 * var(--u)) 0;
+}
+
+/* ---------- Tiras de 3 colunas (fotos do topo e etapas) ---------- */
+.contact__strip {
+  display: grid;
+  grid-template-columns: repeat(3, calc(85 * var(--u)));
+  justify-content: space-between;
+}
+
+.contact__photo {
+  display: block;
+  aspect-ratio: 85 / 67;
+  overflow: hidden;
+}
+
+/* ---------- Título ---------- */
+.contact__title {
+  width: calc(277 * var(--u));
+  margin: calc(30 * var(--u)) auto 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: calc(20 * var(--u));
+  line-height: var(--lh-display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Formulário ---------- */
+.contact__form {
+  margin-top: calc(31 * var(--u));
+}
+
+/* ---------- Etapas em P&B ---------- */
+.contact__steps {
+  margin-top: calc(41 * var(--u));
+}
+
+.contact__step {
+  display: block;
+}
+
+.contact__caption {
+  display: block;
+  margin-top: calc(10 * var(--u));
+  font-family: var(--font-nav);
+  font-weight: var(--fw-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  line-height: 1.2;
+}
+
+.contact__step:nth-child(2) .contact__caption {
+  text-align: center;
+}
+
+.contact__step:nth-child(3) .contact__caption {
+  text-align: right;
+}
+
+/* ---------- Rodapé (reaproveita .footer--project; ajuste do frame de contato) ---------- */
+.footer--contact {
+  margin-top: calc(41 * var(--u));
+}
+
+@media (min-width: 1024px) {
+  .contact {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 72px 0 0;
+  }
+
+  .contact__strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .contact__title {
+    width: 680px;
+    margin-top: 72px;
+    font-size: 44px;
+  }
+
+  .contact__form {
+    max-width: 680px;
+    margin: 72px auto 0;
+  }
+
+  .contact__steps {
+    margin-top: 120px;
+  }
+
+  .contact__caption {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .footer--contact {
+    margin-top: 120px;
+  }
+}

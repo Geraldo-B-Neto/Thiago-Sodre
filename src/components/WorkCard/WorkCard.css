@@ -1,0 +1,232 @@
+.work-card {
+  min-width: 0;
+}
+
+.work-card__link {
+  display: block;
+  outline: none; /* o foco é indicado pelas cantoneiras + sublinhado do título */
+}
+
+/* ---------- Quadro ---------- */
+.work-card__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--card-ratio, 3 / 2);
+  background: #101014;
+}
+
+.work-card--wide {
+  --card-ratio: 16 / 9;
+}
+
+/* destaque: 16:9 no mobile, anamórfico 2.39:1 no desktop */
+.work-card--cinema {
+  --card-ratio: 16 / 9;
+}
+
+@media (min-width: 1024px) {
+  .work-card--cinema {
+    --card-ratio: 2.39 / 1;
+  }
+}
+
+.work-card--portrait {
+  --card-ratio: 4 / 5;
+}
+
+.work-card--tall {
+  --card-ratio: 3 / 4;
+}
+
+.work-card--sheet {
+  --card-ratio: 3 / 2;
+}
+
+/* micro-zoom: só depois que a entrada (m-sharpen) terminou */
+.work-card.in-view .work-card__link:hover .work-card__frame > .video-preview,
+.work-card.in-view .work-card__link:focus-visible .work-card__frame > .video-preview,
+.work-card.in-view[data-in-focus='true'] .work-card__frame > .video-preview {
+  transform: scale(1.03);
+  transition: transform 700ms var(--ease);
+}
+
+/* ---------- Cantoneiras de viewfinder ---------- */
+.work-card__corner {
+  --corner: calc(16 * var(--u));
+  --inset: calc(10 * var(--u));
+  --out: 8px;
+  position: absolute;
+  z-index: 1;
+  width: var(--corner);
+  height: var(--corner);
+  border: 0 solid var(--color-fg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--a-dur-lock) var(--ease),
+    transform var(--a-dur-lock) var(--ease-lock);
+}
+
+.work-card__corner--tl {
+  top: var(--inset);
+  left: var(--inset);
+  border-top-width: 1px;
+  border-left-width: 1px;
+  transform: translate(calc(-1 * var(--out)), calc(-1 * var(--out)));
+}
+
+.work-card__corner--tr {
+  top: var(--inset);
+  right: var(--inset);
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform: translate(var(--out), calc(-1 * var(--out)));
+}
+
+.work-card__corner--bl {
+  bottom: var(--inset);
+  left: var(--inset);
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  transform: translate(calc(-1 * var(--out)), var(--out));
+}
+
+.work-card__corner--br {
+  right: var(--inset);
+  bottom: var(--inset);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform: translate(var(--out), var(--out));
+}
+
+.work-card__link:hover .work-card__corner,
+.work-card__link:focus-visible .work-card__corner,
+.work-card[data-in-focus='true'] .work-card__corner {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Ficha ---------- */
+.work-card__meta {
+  display: block;
+  margin-top: calc(12 * var(--u));
+}
+
+/* em colunas estreitas o timecode desce para a linha seguinte (alinhado à direita) */
+.work-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px calc(10 * var(--u));
+}
+
+.work-card__index {
+  font-family: var(--font-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-card__title {
+  flex: 1 1 auto; /* base = largura real do título, para a linha quebrar quando faltar espaço */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: calc(22 * var(--u));
+  line-height: var(--lh-display);
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--dur) var(--ease);
+}
+
+.work-card__link:hover .work-card__title,
+.work-card__link:focus-visible .work-card__title,
+.work-card[data-in-focus='true'] .work-card__title {
+  background-size: 100% 1px;
+}
+
+/* timecode com ponto de REC */
+.work-card__time {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-card__time::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent-deep);
+}
+
+.work-card__sub {
+  display: block;
+  margin-top: calc(4 * var(--u));
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--color-muted);
+}
+
+/* folha de contato: ficha mais compacta */
+.work-card--sheet .work-card__title {
+  font-size: calc(16 * var(--u));
+}
+
+.work-card--sheet .work-card__meta {
+  margin-top: calc(8 * var(--u));
+}
+
+.work-card--sheet .work-card__sub {
+  font-size: max(10px, calc(10 * var(--u)));
+}
+
+@media (min-width: 1024px) {
+  .work-card__corner {
+    --corner: 22px;
+    --inset: 16px;
+  }
+
+  .work-card__meta {
+    margin-top: 16px;
+  }
+
+  .work-card__index,
+  .work-card__time {
+    font-size: 11px;
+  }
+
+  .work-card__title {
+    font-size: 28px;
+  }
+
+  .work-card--cinema .work-card__title {
+    font-size: 36px;
+  }
+
+  .work-card__sub {
+    font-size: 14px;
+  }
+
+  .work-card--sheet .work-card__title {
+    font-size: 18px;
+  }
+
+  .work-card--sheet .work-card__sub {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card__corner {
+    transform: none;
+  }
+}

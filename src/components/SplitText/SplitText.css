@@ -1,0 +1,38 @@
+.split__line {
+  display: block;
+}
+
+/*
+ * Máscara por palavra. O padding vertical (compensado por margem negativa)
+ * mantém o layout idêntico ao texto corrido e evita cortar acentos (É, Ã, Ç).
+ */
+.split__mask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.split__word {
+  --wd: calc(var(--delay, 0ms) + var(--i, 0) * var(--stagger, 60ms));
+  display: inline-block;
+}
+
+/* ---------- rise: Família Texto Editorial ---------- */
+.split--rise .split__word {
+  opacity: 0.15;
+  transform: translate3d(0, 110%, 0);
+  transition:
+    transform var(--m-dur-text) var(--ease) var(--wd),
+    opacity var(--m-dur-text) var(--ease) var(--wd);
+}
+
+.split--rise.in-view .split__word {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- stab: corte seco de montagem ----------
+ * Definido em styles/animations.css (avanço curto de translateY + ênfase por
+ * scale na palavra-chave + marca de corte em âmbar). */

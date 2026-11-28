@@ -1,0 +1,316 @@
+/*
+ * Mockups de aparelho — troque a classe para trocar o mockup:
+ *   .device--phone · .device--tablet · .device--laptop · .device--desktop · .device--none
+ *   .device--vertical (9:16) · .device--horizontal (16:9)
+ * A largura do aparelho vem de --device-w (relativa ao container) limitada
+ * por --device-max; a altura sai da proporção da tela.
+ */
+.device {
+  --bezel: calc(10 * var(--u));
+  --radius: calc(14 * var(--u));
+  --screen-radius: calc(4 * var(--u));
+  --screen-ratio: 16 / 9;
+  --device-w: 100%;
+  --device-max: none;
+  --body-bg: linear-gradient(155deg, #24242b 0%, #111115 45%, #0b0b0e 100%);
+  --edge: rgba(255, 255, 255, 0.14);
+
+  position: relative;
+  width: min(var(--device-w), var(--device-max));
+  margin-inline: auto;
+}
+
+.device--horizontal {
+  --screen-ratio: 16 / 9;
+}
+
+.device--vertical {
+  --screen-ratio: 9 / 16;
+}
+
+/* ---------- Corpo + tela ---------- */
+.device__body {
+  position: relative;
+  padding: var(--bezel);
+  border-radius: var(--radius);
+  background: var(--body-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.device__screen {
+  position: relative;
+  aspect-ratio: var(--screen-ratio);
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  background: #000;
+  isolation: isolate;
+}
+
+/* reflexo sutil de vidro */
+.device__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 38%);
+}
+
+/* peças opcionais: escondidas por padrão, cada aparelho liga as suas */
+.device__cam,
+.device__base,
+.device__stand {
+  display: none;
+}
+
+.device__cam {
+  position: absolute;
+  z-index: 4;
+  background: #050507;
+}
+
+/* =========================================================================
+ * Celular
+ * ========================================================================= */
+.device--phone {
+  --bezel: calc(8 * var(--u));
+  --radius: calc(42 * var(--u));
+  --screen-radius: calc(34 * var(--u));
+  /* área segura: o conteúdo sobreposto (HUD do player) desvia da ilha */
+  --screen-safe-top: calc(40 * var(--u));
+}
+
+.device--phone.device--horizontal {
+  --screen-safe-top: 0px;
+  --screen-safe-left: calc(40 * var(--u));
+}
+
+.device--phone.device--vertical {
+  --device-w: 82%;
+  --device-max: 380px;
+}
+
+.device--phone.device--horizontal {
+  --device-w: 100%;
+  --device-max: 860px;
+}
+
+/* ilha dinâmica */
+.device--phone .device__cam {
+  display: block;
+  top: calc(var(--bezel) + 9 * var(--u));
+  left: 50%;
+  width: 30%;
+  height: calc(20 * var(--u));
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.device--phone.device--horizontal .device__cam {
+  top: 50%;
+  left: calc(var(--bezel) + 9 * var(--u));
+  width: calc(20 * var(--u));
+  height: 30%;
+  transform: translateY(-50%);
+}
+
+/* =========================================================================
+ * Tablet
+ * ========================================================================= */
+.device--tablet {
+  --bezel: calc(14 * var(--u));
+  --radius: calc(24 * var(--u));
+  --screen-radius: calc(8 * var(--u));
+}
+
+.device--tablet.device--vertical {
+  --device-w: 86%;
+  --device-max: 520px;
+}
+
+.device--tablet.device--horizontal {
+  --device-w: 100%;
+  --device-max: 920px;
+}
+
+.device--tablet .device__cam {
+  display: block;
+  top: calc(var(--bezel) / 2);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1b1b22;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: translate(-50%, -50%);
+}
+
+.device--tablet.device--horizontal .device__cam {
+  top: 50%;
+  left: calc(var(--bezel) / 2);
+}
+
+/* =========================================================================
+ * Notebook
+ * ========================================================================= */
+.device--laptop {
+  --bezel: calc(9 * var(--u));
+  --radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 0;
+  --screen-radius: 2px;
+  --device-w: 86%; /* a base é 16% mais larga que a tela */
+  --device-max: 980px;
+}
+
+.device--laptop .device__body {
+  padding-top: calc(var(--bezel) * 1.6);
+}
+
+.device--laptop .device__cam {
+  display: block;
+  top: calc(var(--bezel) * 0.8);
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1b1b22;
+  transform: translate(-50%, -50%);
+}
+
+.device--laptop .device__base {
+  position: relative;
+  display: block;
+  width: 116%;
+  height: calc(12 * var(--u));
+  margin-left: -8%;
+  border-radius: 2px 2px calc(14 * var(--u)) calc(14 * var(--u)) / 2px 2px calc(10 * var(--u)) calc(10 * var(--u));
+  background: linear-gradient(180deg, #34343c 0%, #1d1d23 55%, #101013 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 40px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* entalhe de abertura */
+.device--laptop .device__base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16%;
+  height: 45%;
+  border-radius: 0 0 6px 6px;
+  background: #121216;
+  transform: translateX(-50%);
+}
+
+/* =========================================================================
+ * Monitor (desktop)
+ * ========================================================================= */
+.device--desktop {
+  --bezel: calc(8 * var(--u));
+  --radius: calc(10 * var(--u));
+  --screen-radius: 2px;
+  --device-w: 94%;
+  --device-max: 920px;
+}
+
+.device--desktop .device__body {
+  padding-bottom: calc(var(--bezel) * 2.4); /* queixo */
+}
+
+.device--desktop .device__stand {
+  position: relative;
+  display: block;
+  width: 13%;
+  height: calc(40 * var(--u));
+  margin: 0 auto calc(8 * var(--u));
+  background: linear-gradient(90deg, #141418 0%, #2a2a31 50%, #141418 100%);
+}
+
+.device--desktop .device__stand::after {
+  content: '';
+  position: absolute;
+  bottom: calc(-8 * var(--u));
+  left: 50%;
+  width: 260%;
+  height: calc(8 * var(--u));
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #2c2c33, #141418);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateX(-50%);
+}
+
+/* =========================================================================
+ * Sem aparelho: só a tela, de ponta a ponta
+ * ========================================================================= */
+.device--none {
+  --bezel: 0;
+  --radius: 0;
+  --screen-radius: 0;
+}
+
+.device--none .device__body {
+  background: none;
+  box-shadow: none;
+}
+
+.device--none .device__screen::after {
+  display: none;
+}
+
+.device--none.device--vertical {
+  --device-w: 82%;
+  --device-max: 380px;
+}
+
+/* ---------- Desktop: aparelhos com medidas fixas ---------- */
+@media (min-width: 1024px) {
+  .device--phone {
+    --bezel: 12px;
+    --radius: 52px;
+    --screen-radius: 41px;
+  }
+
+  .device--phone .device__cam {
+    top: calc(var(--bezel) + 12px);
+    height: 26px;
+  }
+
+  .device--phone.device--horizontal .device__cam {
+    left: calc(var(--bezel) + 12px);
+    width: 26px;
+  }
+
+  .device--tablet {
+    --bezel: 20px;
+    --radius: 32px;
+    --screen-radius: 10px;
+  }
+
+  .device--laptop {
+    --bezel: 14px;
+    --radius: 18px 18px 0 0;
+  }
+
+  .device--laptop .device__base {
+    height: 18px;
+    border-radius: 2px 2px 20px 20px / 2px 2px 14px 14px;
+  }
+
+  .device--desktop {
+    --bezel: 14px;
+    --radius: 16px;
+  }
+
+  .device--desktop .device__stand {
+    height: 64px;
+    margin-bottom: 10px;
+  }
+
+  .device--desktop .device__stand::after {
+    bottom: -10px;
+    height: 10px;
+  }
+}

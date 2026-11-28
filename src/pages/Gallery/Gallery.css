@@ -1,0 +1,360 @@
+/*
+ * Galeria (/galeria) — sem frame no Figma; segue a grade e os tokens do site:
+ * margens de 23u (como o Hero), títulos Plus Jakarta 200, ficha em Inter
+ * com tracking largo, linhas finas e âmbar só no estado ativo.
+ */
+
+/* ---------- Cabeçalho editorial ---------- */
+.gallery__intro,
+.gallery__ledger,
+.gallery__stage {
+  padding-inline: calc(23 * var(--u));
+}
+
+.gallery__intro {
+  margin-top: calc(56 * var(--u));
+}
+
+.gallery__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+}
+
+.gallery__subtitle {
+  width: calc(279 * var(--u));
+  max-width: 100%;
+  margin-top: calc(20 * var(--u));
+  font-size: var(--fs-body);
+}
+
+/* ---------- Ficha técnica: linha + contador + modos ---------- */
+.gallery__ledger {
+  margin-top: calc(48 * var(--u));
+}
+
+.gallery__rule {
+  display: block;
+  height: var(--line-width);
+  background: var(--color-line);
+}
+
+/* o contador nunca encolhe; sem espaço, o seletor de modo desce para a linha seguinte */
+.gallery__ledger-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: calc(12 * var(--u));
+}
+
+.gallery__count {
+  flex: none;
+  overflow: hidden;
+  font-family: var(--font-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* o valor remonta a cada troca e "rola" como um contador */
+.gallery__count-value {
+  display: inline-block;
+  animation: gallery-count-in 500ms var(--ease) both;
+}
+
+@keyframes gallery-count-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Modo de visualização */
+.gallery__views {
+  display: flex;
+  gap: calc(14 * var(--u));
+  margin-left: auto;
+}
+
+.gallery__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-nav);
+  font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-muted);
+  transition:
+    color var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.gallery__view:hover,
+.gallery__view[aria-pressed='true'] {
+  color: var(--color-fg);
+}
+
+/* ícones desenhados em CSS: Editorial (1 largo + 2) e Contact Sheet (grade 2×2) */
+.gallery__view-icon {
+  width: 12px;
+  height: 10px;
+  opacity: 0.6;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.gallery__view[aria-pressed='true'] .gallery__view-icon {
+  opacity: 1;
+}
+
+.gallery__view--editorial .gallery__view-icon {
+  background:
+    linear-gradient(currentColor, currentColor) top / 100% 4px no-repeat,
+    linear-gradient(currentColor, currentColor) left bottom / 5px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) right bottom / 5px 4px no-repeat;
+}
+
+.gallery__view--contact .gallery__view-icon {
+  background:
+    linear-gradient(currentColor, currentColor) left top / 5px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) right top / 5px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) left bottom / 5px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) right bottom / 5px 4px no-repeat;
+}
+
+/* Filtros por categoria + indicador deslizante */
+.gallery__filters {
+  position: relative;
+  display: flex;
+  gap: calc(18 * var(--u));
+  margin-top: calc(28 * var(--u));
+  padding-bottom: calc(10 * var(--u));
+  border-bottom: var(--line-width) solid var(--color-line-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__filter {
+  flex: none;
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: max(13px, calc(14 * var(--u)));
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  transition:
+    color var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.gallery__filter:hover,
+.gallery__filter[aria-pressed='true'] {
+  color: var(--color-fg);
+}
+
+.gallery__indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: var(--w);
+  height: 1px;
+  background: var(--color-accent);
+  transform: translateX(var(--x));
+  opacity: 0;
+  transition:
+    transform 550ms var(--ease),
+    width 550ms var(--ease),
+    opacity 300ms var(--ease);
+}
+
+.gallery__indicator.is-ready {
+  opacity: 1;
+}
+
+/* ---------- Palco do grid (transição ao trocar filtro/modo) ---------- */
+.gallery__stage {
+  margin-top: calc(40 * var(--u));
+  transition:
+    opacity 260ms var(--ease),
+    transform 260ms var(--ease);
+}
+
+.gallery__stage.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.gallery__empty {
+  padding: 48px 0;
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+}
+
+/* Editorial: ritmo de linhas */
+.gallery__editorial {
+  display: grid;
+  row-gap: calc(56 * var(--u));
+}
+
+.gallery__row--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(16 * var(--u));
+  align-items: start;
+}
+
+/* dupla assimétrica: um card desce, alternando o lado a cada dupla */
+.gallery__row--pair > :last-child {
+  margin-top: calc(64 * var(--u));
+}
+
+.gallery__row--pair.is-flipped > :first-child {
+  margin-top: calc(64 * var(--u));
+}
+
+.gallery__row--pair.is-flipped > :last-child {
+  margin-top: 0;
+}
+
+.gallery__row--solo > .work-card {
+  width: 64%;
+  margin-left: auto;
+}
+
+/* Contact Sheet: folha de contato uniforme */
+.gallery__sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(28 * var(--u)) calc(14 * var(--u));
+}
+
+/* ---------- CTA da galeria ---------- */
+.gallery-page .cta--project {
+  margin-top: calc(120 * var(--u));
+}
+
+@media (min-width: 768px) {
+  .gallery__sheet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery__intro,
+  .gallery__ledger,
+  .gallery__stage {
+    padding-inline: 0;
+  }
+
+  .gallery__intro {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px);
+    column-gap: 64px;
+    align-items: end;
+    margin-top: 96px;
+  }
+
+  .gallery__title {
+    font-size: 88px;
+    line-height: 1;
+  }
+
+  .gallery__subtitle {
+    width: auto;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .gallery__ledger {
+    margin-top: 72px;
+  }
+
+  .gallery__ledger-row {
+    margin-top: 16px;
+  }
+
+  .gallery__count,
+  .gallery__view {
+    font-size: 11px;
+  }
+
+  .gallery__views {
+    gap: 24px;
+  }
+
+  .gallery__filters {
+    gap: 32px;
+    margin-top: 40px;
+    padding-bottom: 14px;
+  }
+
+  .gallery__filter {
+    font-size: 16px;
+  }
+
+  .gallery__stage {
+    margin-top: 64px;
+  }
+
+  .gallery__editorial {
+    row-gap: 120px;
+  }
+
+  .gallery__row--pair {
+    grid-template-columns: 7fr 5fr;
+    column-gap: 48px;
+  }
+
+  .gallery__row--pair.is-flipped {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .gallery__row--pair > :last-child,
+  .gallery__row--pair.is-flipped > :first-child {
+    margin-top: 140px;
+  }
+
+  .gallery__row--solo > .work-card {
+    width: 48%;
+  }
+
+  .gallery__sheet {
+    gap: 48px 24px;
+  }
+
+  .gallery-page .cta--project {
+    margin-top: 200px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gallery__sheet {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__stage,
+  .gallery__indicator {
+    transition: none;
+  }
+
+  .gallery__count-value {
+    animation: none;
+  }
+}

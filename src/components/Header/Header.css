@@ -1,0 +1,63 @@
+/* Figma: SODRÉ (538:8) x23 y21 · Galeria (538:11) y31 · Contato (538:12) y65 · borda direita x378 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: calc(21 * var(--u)) calc(24 * var(--u)) 0 calc(23 * var(--u));
+  /* Entrada no carregamento: desce de cima para baixo, rápida */
+  animation: m-drop-in 350ms var(--ease) both;
+}
+
+.header__logo {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+}
+
+.header__nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(10 * var(--u));
+  padding-top: calc(10 * var(--u));
+}
+
+.header__link {
+  display: block;
+  font-family: var(--font-nav);
+  font-weight: var(--fw-nav);
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
+  transition:
+    background-size var(--dur) var(--ease),
+    scale var(--tap-dur) var(--ease-snap);
+}
+
+.header__link:hover,
+.header__link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* página atual: sublinhado fixo em âmbar */
+.header__link.is-active {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 100% 1px;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    padding: 40px 0 0;
+  }
+
+  .header__logo {
+    font-size: 44px;
+  }
+
+  .header__nav ul {
+    gap: 12px;
+    padding-top: 8px;
+  }
+}
