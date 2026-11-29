@@ -56,21 +56,25 @@ export default function Hero() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <img
-        className="hero__portrait media"
-        src={hero.portrait.src}
-        alt={hero.portrait.alt}
-        width="100"
-        height="100"
-      />
+      {/* palco: no mobile ocupa a primeira tela inteira (abaixo do header) */}
+      <div className="hero__stage">
+        <img
+          className="hero__portrait media"
+          src={hero.portrait.src}
+          alt={hero.portrait.alt}
+          width="176"
+          height="176"
+        />
 
-      <div className="hero__intro">
-        <SplitText as="h1" id="hero-title" className="hero__title" lines={hero.titleLines} delay={250} stagger={50} />
-        <div className="hero__aside">
-          <SplitText as="p" className="hero__text" text={hero.text} delay={380} stagger={8} />
-          <Reveal className="hero__cta m-text" delay={560}>
-            <ViewfinderButton href={links.contact}>{hero.cta}</ViewfinderButton>
-          </Reveal>
+        <div className="hero__intro">
+          {/* rootMargin 0: o texto fica colado no fim da primeira tela e precisa entrar já no load */}
+          <SplitText as="h1" id="hero-title" className="hero__title" lines={hero.titleLines} delay={250} stagger={50} rootMargin="0px" />
+          <div className="hero__aside">
+            <SplitText as="p" className="hero__text" text={hero.text} delay={380} stagger={8} rootMargin="0px" />
+            <Reveal className="hero__cta m-text" delay={560} rootMargin="0px">
+              <ViewfinderButton href={links.contact}>{hero.cta}</ViewfinderButton>
+            </Reveal>
+          </div>
         </div>
       </div>
 

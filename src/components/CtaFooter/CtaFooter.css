@@ -83,20 +83,26 @@
 
 .footer__row {
   display: flex;
+  flex-wrap: wrap; /* sem JS: quebra em vez de sobrepor */
   justify-content: space-between;
   align-items: flex-end;
+  column-gap: calc(20 * var(--u)); /* espaço mínimo entre o nome e os ícones */
+  row-gap: calc(22 * var(--u));
   padding-top: calc(30 * var(--u));
 }
 
+/* a fonte-base mora no link; o nome usa --fit-fs quando empilhado */
 .footer__home {
   display: block;
+  font-size: var(--fs-wordmark);
 }
 
 .footer__wordmark {
   display: block;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-wordmark);
+  font-size: var(--fit-fs, 1em);
+  white-space: nowrap;
   line-height: var(--lh-display);
   text-transform: uppercase;
 }
@@ -117,6 +123,22 @@
 .footer__social img {
   width: calc(30 * var(--u));
   height: calc(30 * var(--u));
+}
+
+/* ---------- Empilhado (não coube numa linha) ----------
+ * "SODRÉ" cobre a linha inteira; ícones distribuídos na linha de baixo. */
+.footer__row.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.footer__row.is-stacked .footer__wordmark {
+  line-height: 0.95;
+}
+
+.footer__row.is-stacked .footer__socials {
+  justify-content: space-between;
+  margin-bottom: 0;
 }
 
 .footer__social:hover {
